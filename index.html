@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Production Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+          rel="stylesheet">
+          <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+          <div class="card" style="margin-top:15px">
+
+    <div class="card">
+    <div style="font-weight:700;margin-bottom:10px">
+        <i class="fa-solid fa-clipboard-list"></i> Shift Reports
+    </div>
+
+    <button onclick="exportShiftReport('1')">Shift 1</button>
+    <button onclick="exportShiftReport('2')">Shift 2</button>
+    <button onclick="exportShiftReport('3')">Shift 3</button>
+</div>
+</head>
+
+<body>
+
+    <div class="app">
+
+        <header class="navbar">
+            <div class="brand">
+                <div class="logo">PD</div>
+
+                <div>
+                    <div class="title">Production Line Dashboard</div>
+                    <div class="subtitle">Realtime Overview - Line A</div>
+                </div>
+            </div>
+
+            <div class="nav-right">
+                <div class="search">10 Jun 2026 • Live</div>
+                <div class="search" id="shiftTimer">Shift Time: 00:00:00</div>
+                <div class="badge">LIVE</div>
+            </div>
+        </header>
+
+        <!-- KPI Cards Section -->
+         <div class="card">
+            <div class="kpi-title">🟢 Current Shift Production</div>
+    <div class="kpi-value">3,280</div>
+    <div class="kpi-delta">
+        <span class="delta-up">▲ Live</span>
+        <span class="kpi-note">Units produced</span>
+    </div>
+</div>
+
+<div class="card">
+    <div class="kpi-title">🎯 Target Production</div>
+    <div class="kpi-value">3,800</div>
+    <div class="kpi-delta">
+        <span class="delta-down">▼ 13.7%</span>
+        <span class="kpi-note">remaining</span>
+    </div>
+    <div class="card">
+    <div class="kpi-title">Shift Comparison (Production)</div>
+    <p>1: <span id="shift1">0</span></p>
+    <p>2: <span id="shift2">0</span></p>
+    <p>3: <span id="shift3">0</span></p>
+    </div>
+</div>
+
+<div class="card">
+
+    <div class="kpi-title">👷 Active Operators</div>
+    <div class="kpi-value">6</div>
+    <div class="kpi-delta">
+        <span class="delta-up">● On Floor</span>
+        <span class="kpi-note">working now</span>
+    </div>
+    <div class="card" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px">
+
+    <select id="shiftSelect">
+        <option value="1">Shift 1</option>
+        <option value="2">Shift 2</option>
+        <option value="3">Shift 3</option>
+    </select>
+
+    <input type="text" id="operatorName" placeholder="Operator Name" />
+
+    <button onclick="loginOperator()">Login</button>
+
+    <div class="pill" id="currentOperator">Not Logged In</div>
+
+</div>
+</div>
+        <section class="kpis">
+
+            <div class="card">
+                <div class="kpi-title">🏭 Total Production</div>
+                <div class="kpi-value" id="totalProduction">12450</div>
+            </div>
+
+            <div class="card">
+                <div class="kpi-title">✅ OK Parts</div>
+                <div class="kpi-value" id="okParts">12100</div>
+            </div>
+
+            <div class="card">
+                <div class="kpi-title">❌ NOK Parts</div>
+                <div class="kpi-value" id="nokParts">350</div>
+            </div>
+
+            <div class="card">
+                <div class="kpi-title">📊 OEE</div>
+                <div class="kpi-value" id="oee">92%</div>
+            </div>
+            <section class="card chart-card">
+    <div class="chart-header">
+        <div>
+            <div style="font-weight:700">Production (Live)</div>
+            <div style="font-size:12px;color:var(--muted)">Real-time production chart</div>
+        </div>
+        <div style="font-size:13px;color:var(--muted)">
+            Target: <strong>550 / hr</strong>
+        </div>
+    </div>
+
+    <div class="chart-canvas">
+        <canvas id="productionChart"></canvas>
+    </div>
+</section>
+            
+
+    <script src="script.js"></script>
+
+</body>
+</html>
